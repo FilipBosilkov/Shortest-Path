@@ -1,0 +1,33 @@
+"C:\Program Files\JetBrains\CLion 2021.3.3\bin\cmake\win\bin\cmake.exe" -DCMAKE_BUILD_TYPE=Debug "-DCMAKE_MAKE_PROGRAM=C:/Program Files/JetBrains/CLion 2021.3.3/bin/ninja/win/ninja.exe" -G Ninja C:\Users\Bread\CLionProjects\untitled6
+-- [ C:/Program Files/JetBrains/CLion 2021.3.3/bin/cmake/win/share/cmake-3.21/Modules/FindBoost.cmake:1658 ] _boost_TEST_VERSIONS = "1.76.0;1.76;1.75.0;1.75;1.74.0;1.74;1.73.0;1.73;1.72.0;1.72;1.71.0;1.71;1.70.0;1.70;1.69.0;1.69;1.68.0;1.68;1.67.0;1.67;1.66.0;1.66;1.65.1;1.65.0;1.65;1.64.0;1.64;1.63.0;1.63;1.62.0;1.62;1.61.0;1.61;1.60.0;1.60;1.59.0;1.59;1.58.0;1.58;1.57.0;1.57;1.56.0;1.56;1.55.0;1.55;1.54.0;1.54;1.53.0;1.53;1.52.0;1.52;1.51.0;1.51;1.50.0;1.50;1.49.0;1.49;1.48.0;1.48;1.47.0;1.47;1.46.1;1.46.0;1.46;1.45.0;1.45;1.44.0;1.44;1.43.0;1.43;1.42.0;1.42;1.41.0;1.41;1.40.0;1.40;1.39.0;1.39;1.38.0;1.38;1.37.0;1.37;1.36.1;1.36.0;1.36;1.35.1;1.35.0;1.35;1.34.1;1.34.0;1.34;1.33.1;1.33.0;1.33"
+-- [ C:/Program Files/JetBrains/CLion 2021.3.3/bin/cmake/win/share/cmake-3.21/Modules/FindBoost.cmake:1659 ] Boost_USE_MULTITHREADED = "TRUE"
+-- [ C:/Program Files/JetBrains/CLion 2021.3.3/bin/cmake/win/share/cmake-3.21/Modules/FindBoost.cmake:1660 ] Boost_USE_STATIC_LIBS = "ON"
+-- [ C:/Program Files/JetBrains/CLion 2021.3.3/bin/cmake/win/share/cmake-3.21/Modules/FindBoost.cmake:1661 ] Boost_USE_STATIC_RUNTIME = <unset>
+-- [ C:/Program Files/JetBrains/CLion 2021.3.3/bin/cmake/win/share/cmake-3.21/Modules/FindBoost.cmake:1662 ] Boost_ADDITIONAL_VERSIONS = <unset>
+-- [ C:/Program Files/JetBrains/CLion 2021.3.3/bin/cmake/win/share/cmake-3.21/Modules/FindBoost.cmake:1663 ] Boost_NO_SYSTEM_PATHS = <unset>
+-- [ C:/Program Files/JetBrains/CLion 2021.3.3/bin/cmake/win/share/cmake-3.21/Modules/FindBoost.cmake:1695 ] BOOST_ROOT = "D:/boost_1_86_0"
+-- [ C:/Program Files/JetBrains/CLion 2021.3.3/bin/cmake/win/share/cmake-3.21/Modules/FindBoost.cmake:1696 ] ENV{BOOST_ROOT} = <unset>
+-- [ C:/Program Files/JetBrains/CLion 2021.3.3/bin/cmake/win/share/cmake-3.21/Modules/FindBoost.cmake:1697 ] BOOST_INCLUDEDIR = "D:/boost_1_86_0"
+-- [ C:/Program Files/JetBrains/CLion 2021.3.3/bin/cmake/win/share/cmake-3.21/Modules/FindBoost.cmake:1698 ] ENV{BOOST_INCLUDEDIR} = <unset>
+-- [ C:/Program Files/JetBrains/CLion 2021.3.3/bin/cmake/win/share/cmake-3.21/Modules/FindBoost.cmake:1699 ] BOOST_LIBRARYDIR = "D:/boost_1_86_0/stage/lib"
+-- [ C:/Program Files/JetBrains/CLion 2021.3.3/bin/cmake/win/share/cmake-3.21/Modules/FindBoost.cmake:1700 ] ENV{BOOST_LIBRARYDIR} = <unset>
+-- [ C:/Program Files/JetBrains/CLion 2021.3.3/bin/cmake/win/share/cmake-3.21/Modules/FindBoost.cmake:1788 ] location of version.hpp: D:/boost_1_86_0/boost/version.hpp
+-- [ C:/Program Files/JetBrains/CLion 2021.3.3/bin/cmake/win/share/cmake-3.21/Modules/FindBoost.cmake:1828 ] Boost_VERSION = "108600"
+-- [ C:/Program Files/JetBrains/CLion 2021.3.3/bin/cmake/win/share/cmake-3.21/Modules/FindBoost.cmake:1829 ] Boost_VERSION_STRING = "1.86.0"
+-- [ C:/Program Files/JetBrains/CLion 2021.3.3/bin/cmake/win/share/cmake-3.21/Modules/FindBoost.cmake:1830 ] Boost_VERSION_MACRO = "108600"
+-- [ C:/Program Files/JetBrains/CLion 2021.3.3/bin/cmake/win/share/cmake-3.21/Modules/FindBoost.cmake:1831 ] Boost_VERSION_MAJOR = "1"
+-- [ C:/Program Files/JetBrains/CLion 2021.3.3/bin/cmake/win/share/cmake-3.21/Modules/FindBoost.cmake:1832 ] Boost_VERSION_MINOR = "86"
+-- [ C:/Program Files/JetBrains/CLion 2021.3.3/bin/cmake/win/share/cmake-3.21/Modules/FindBoost.cmake:1833 ] Boost_VERSION_PATCH = "0"
+-- [ C:/Program Files/JetBrains/CLion 2021.3.3/bin/cmake/win/share/cmake-3.21/Modules/FindBoost.cmake:1834 ] Boost_VERSION_COUNT = "3"
+-- [ C:/Program Files/JetBrains/CLion 2021.3.3/bin/cmake/win/share/cmake-3.21/Modules/FindBoost.cmake:1858 ] Boost_LIB_PREFIX = "lib"
+-- [ C:/Program Files/JetBrains/CLion 2021.3.3/bin/cmake/win/share/cmake-3.21/Modules/FindBoost.cmake:1859 ] Boost_NAMESPACE = "boost"
+-- [ C:/Program Files/JetBrains/CLion 2021.3.3/bin/cmake/win/share/cmake-3.21/Modules/FindBoost.cmake:953 ] _boost_COMPILER = "-mgw11" (guessed)
+-- [ C:/Program Files/JetBrains/CLion 2021.3.3/bin/cmake/win/share/cmake-3.21/Modules/FindBoost.cmake:1895 ] _boost_MULTITHREADED = "-mt"
+-- [ C:/Program Files/JetBrains/CLion 2021.3.3/bin/cmake/win/share/cmake-3.21/Modules/FindBoost.cmake:1973 ] _boost_ARCHITECTURE_TAG = "" (detected)
+-- [ C:/Program Files/JetBrains/CLion 2021.3.3/bin/cmake/win/share/cmake-3.21/Modules/FindBoost.cmake:1977 ] _boost_RELEASE_ABI_TAG = "-"
+-- [ C:/Program Files/JetBrains/CLion 2021.3.3/bin/cmake/win/share/cmake-3.21/Modules/FindBoost.cmake:1978 ] _boost_DEBUG_ABI_TAG = "-d"
+-- [ C:/Program Files/JetBrains/CLion 2021.3.3/bin/cmake/win/share/cmake-3.21/Modules/FindBoost.cmake:2038 ] _boost_LIBRARY_SEARCH_DIRS_RELEASE = "D:/boost_1_86_0/stage/lib;D:/boost_1_86_0/lib;D:/boost_1_86_0/stage/lib;D:/boost_1_86_0/lib;D:/boost_1_86_0/../lib;D:/boost_1_86_0/stage/lib;PATHS;C:/boost/lib;C:/boost;/sw/local/lib"
+-- [ C:/Program Files/JetBrains/CLion 2021.3.3/bin/cmake/win/share/cmake-3.21/Modules/FindBoost.cmake:2039 ] _boost_LIBRARY_SEARCH_DIRS_DEBUG = "D:/boost_1_86_0/stage/lib;D:/boost_1_86_0/lib;D:/boost_1_86_0/stage/lib;D:/boost_1_86_0/lib;D:/boost_1_86_0/../lib;D:/boost_1_86_0/stage/lib;PATHS;C:/boost/lib;C:/boost;/sw/local/lib"
+-- Configuring done
+-- Generating done
+-- Build files have been written to: C:/Users/Bread/CLionProjects/untitled6/cmake-build-debug

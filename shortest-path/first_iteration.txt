@@ -1,0 +1,279 @@
+#include <iostream>
+#include <vector>
+#include <cmath>
+#include <fstream>
+#include <cstdlib>
+#include <queue>
+#include <omp.h>
+#include <algorithm>
+#include <mutex>
+#include <limits>
+
+const int N = 1200;  // Number of vertices in the graph
+const int SOURCE = 0; // Source vertex (0-indexed)
+const double MAXDOUBLE = std::numeric_limits<double>::max(); // Represent infinity
+const int GRID_SIZE = 100; // Grid size for random coordinates
+
+struct Edge {
+    int to;
+    double weight;
+};
+
+struct Node {
+    int index;
+    double cost;
+    double angle; // Angle from the previous node (for curvature algorithm)
+};
+
+struct CompareNode {
+    bool operator()(const Node& a, const Node& b) {
+        return a.cost > b.cost; // Min-heap based on cost
+    }
+};
+
+void buildGraph(const std::vector<std::pair<int, int>>& coordinates,
+                std::vector<std::vector<Edge>>& adjList);
+
+void computeAngles(const std::vector<std::pair<int, int>>& coordinates,
+                   std::vector<std::vector<Edge>>& adjList);
+
+void leastCurvaturePath(const std::vector<std::vector<Edge>>& adjList,
+                        const std::vector<std::pair<int, int>>& coordinates,
+                        int source);
+
+void dijkstraSequential(const std::vector<std::vector<Edge>>& adjList,
+                        int source);
+
+void exportGraph(const std::vector<std::pair<int, int>>& coordinates,
+                 const std::vector<std::vector<Edge>>& adjList,
+                 const std::string& filename);
+
+int main() {
+    std::vector<std::vector<Edge>> adjList(N);         // Adjacency list
+    std::vector<std::pair<int, int>> coordinates(N);   // Node coordinates
+    int threads;
+
+    std::cout << "Enter the number of threads to use for the curvature algorithm: ";
+    std::cin >> threads;
+    omp_set_num_threads(threads); // Set the number of threads for OpenMP
+
+    // Generate random coordinates for each vertex
+    for (int i = 0; i < N; ++i) {
+        coordinates[i] = {rand() % GRID_SIZE, rand() % GRID_SIZE}; // Random coordinates
+    }
+
+    // Build the adjacency list based on Euclidean distances
+    buildGraph(coordinates, adjList);
+
+    // Measure time for the standard sequential Dijkstra's algorithm
+    double start_time_seq = omp_get_wtime();
+    dijkstraSequential(adjList, SOURCE);
+    double end_time_seq = omp_get_wtime();
+
+    std::cout << "Sequential Dijkstra's algorithm completed in "
+              << (end_time_seq - start_time_seq)
+              << " seconds.\n";
+
+    // Build the adjacency list with angles as weights for the curvature algorithm
+    std::vector<std::vector<Edge>> adjListCurvature(N);
+    computeAngles(coordinates, adjListCurvature);
+
+    // Measure time for the least curvature path algorithm
+    double start_time = omp_get_wtime();
+    leastCurvaturePath(adjListCurvature, coordinates, SOURCE);
+    double end_time = omp_get_wtime();
+
+    std::cout << "Least curvature path algorithm completed in "
+              << (end_time - start_time)
+              << " seconds using "
+              << threads
+              << " threads.\n";
+
+    // Export the graph for visualization
+    exportGraph(coordinates, adjList, "graph.txt");
+
+    std::cout << "Graph exported to 'graph.txt'.\n";
+
+    return 0;
+}
+
+void buildGraph(const std::vector<std::pair<int, int>>& coordinates,
+                std::vector<std::vector<Edge>>& adjList) {
+    int K = 10; // Number of nearest neighbors to connect
+
+    for (int i = 0; i < N; ++i) {
+        std::vector<std::pair<double, int>> distances;
+
+        for (int j = 0; j < N; ++j) {
+            if (i == j) continue;
+            double dx = coordinates[j].first - coordinates[i].first;
+            double dy = coordinates[j].second - coordinates[i].second;
+            double distance = std::sqrt(dx * dx + dy * dy);
+            distances.push_back({distance, j});
+        }
+
+        // Sort distances to find K nearest neighbors
+        std::sort(distances.begin(), distances.end());
+
+        // Connect to K nearest neighbors
+        int connections = std::min(K, (int)distances.size());
+        for (int k = 0; k < connections; ++k) {
+            int j = distances[k].second;
+            double distance = distances[k].first;
+            adjList[i].push_back({j, distance});
+        }
+    }
+}
+
+void computeAngles(const std::vector<std::pair<int, int>>& coordinates,
+                   std::vector<std::vector<Edge>>& adjList) {
+    int K = 10; // Number of nearest neighbors to connect
+
+#pragma omp parallel for
+    for (int i = 0; i < N; ++i) {
+        std::vector<std::pair<double, int>> distances;
+
+        for (int j = 0; j < N; ++j) {
+            if (i == j) continue;
+            double dx = coordinates[j].first - coordinates[i].first;
+            double dy = coordinates[j].second - coordinates[i].second;
+            double distance = std::sqrt(dx * dx + dy * dy);
+            distances.push_back({distance, j});
+        }
+
+        // Sort distances to find K nearest neighbors
+        std::sort(distances.begin(), distances.end());
+
+        // Connect to K nearest neighbors
+        int connections = std::min(K, (int)distances.size());
+        for (int k = 0; k < connections; ++k) {
+            int j = distances[k].second;
+            double dx = coordinates[j].first - coordinates[i].first;
+            double dy = coordinates[j].second - coordinates[i].second;
+            double angle = atan2(dy, dx);
+#pragma omp critical
+            adjList[i].push_back({j, angle});
+        }
+    }
+}
+
+void dijkstraSequential(const std::vector<std::vector<Edge>>& adjList,
+                        int source) {
+    std::vector<double> distance(N, MAXDOUBLE); // Distance from source
+    std::vector<bool> visited(N, false);        // Visited nodes
+
+    distance[source] = 0.0;
+
+    // Min-heap priority queue to select next node with least distance
+    std::priority_queue<std::pair<double, int>,
+            std::vector<std::pair<double, int>>,
+            std::greater<std::pair<double, int>>> pq;
+
+    pq.push({0.0, source});
+
+    while (!pq.empty()) {
+        auto [dist_u, u] = pq.top();
+        pq.pop();
+
+        if (visited[u]) continue;
+        visited[u] = true;
+
+        for (const auto& edge : adjList[u]) {
+            int v = edge.to;
+            double weight = edge.weight;
+
+            if (!visited[v] && distance[u] + weight < distance[v]) {
+                distance[v] = distance[u] + weight;
+                pq.push({distance[v], v});
+            }
+        }
+    }
+}
+
+void leastCurvaturePath(const std::vector<std::vector<Edge>>& adjList,
+                        const std::vector<std::pair<int, int>>& coordinates,
+                        int source) {
+    std::vector<double> cost(N, MAXDOUBLE); // Total curvature cost from source
+    std::vector<bool> visited(N, false);    // Visited nodes
+    std::vector<double> angles(N, 0.0);     // Angle to each node from previous node
+
+    cost[source] = 0.0;
+    angles[source] = 0.0;
+
+    // Min-heap priority queue to select next node with least cost
+    std::priority_queue<Node, std::vector<Node>, CompareNode> pq;
+    pq.push({source, 0.0, 0.0});
+
+    std::mutex pq_mutex;
+
+    while (true) {
+        Node current;
+        bool has_node = false;
+
+        {
+            std::lock_guard<std::mutex> lock(pq_mutex);
+            if (pq.empty()) break;
+            current = pq.top();
+            pq.pop();
+            has_node = true;
+        }
+
+        if (!has_node) break;
+
+        int u = current.index;
+
+        if (visited[u]) continue;
+        visited[u] = true;
+        double current_angle = current.angle;
+
+#pragma omp parallel for
+        for (size_t i = 0; i < adjList[u].size(); ++i) {
+            int v = adjList[u][i].to;
+            double edge_angle = adjList[u][i].weight;
+
+            if (visited[v]) continue;
+
+            double turning_angle = std::fabs(edge_angle - current_angle);
+            if (turning_angle > M_PI) {
+                turning_angle = 2 * M_PI - turning_angle;
+            }
+
+            double new_cost = cost[u] + turning_angle;
+
+            bool should_update = false;
+#pragma omp critical
+            {
+                if (new_cost < cost[v]) {
+                    cost[v] = new_cost;
+                    angles[v] = edge_angle;
+                    should_update = true;
+                }
+            }
+
+            if (should_update) {
+                std::lock_guard<std::mutex> lock(pq_mutex);
+                pq.push({v, new_cost, edge_angle});
+            }
+        }
+    }
+}
+
+void exportGraph(const std::vector<std::pair<int, int>>& coordinates,
+                 const std::vector<std::vector<Edge>>& adjList,
+                 const std::string& filename) {
+    std::ofstream outFile(filename);
+
+    outFile << "NODE_COORDINATES\n";
+    for (int i = 0; i < coordinates.size(); ++i) {
+        outFile << i << " " << coordinates[i].first << " " << coordinates[i].second << "\n";
+    }
+
+    outFile << "EDGES\n";
+    for (int i = 0; i < adjList.size(); ++i) {
+        for (const auto& edge : adjList[i]) {
+            outFile << i << " " << edge.to << " " << edge.weight << "\n";
+        }
+    }
+
+    outFile.close();
+}
